@@ -1,10 +1,3 @@
-# Copyright (c) Guangsheng Bao.
-# MIT License
-# Changes:
-#   - default model hardcoded to EleutherAI/gpt-neo-2.7B
-#   - removed truncation=True from tokenizer call in experiment() — repo doesn't
-#     truncate here, truncation is handled at data_builder stage
-#   - added epsilon=1e-8 guard on sigma in get_sampling_discrepancy to avoid /0
 
 import random
 import numpy as np

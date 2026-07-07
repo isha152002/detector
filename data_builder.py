@@ -1,7 +1,3 @@
-# Copyright (c) Guangsheng Bao.
-# MIT License
-# Changes: stripped OpenAI/T5 generation paths; kept only load_data + 
-#          HuggingFace-based generation for gpt-neo-2.7B
 
 import json
 import argparse
@@ -103,6 +99,7 @@ def generate_samples(base_texts, tokenizer, model, device,
 
 def build_dataset(args):
     print(f"Loading base dataset: {args.dataset}")
+    #downloads and loads vocab.json + merges.txt + tokenizer_config.json
     tokenizer = AutoTokenizer.from_pretrained(
         args.base_model_name, padding_side="right"
     )
@@ -115,10 +112,12 @@ def build_dataset(args):
     original_texts = original_texts[:args.n_samples]
 
     print(f"Loading generation model: {args.base_model_name}")
+    #downloads and loads config.json(architecture) + pytorch_model.bin(model weights)
     model = AutoModelForCausalLM.from_pretrained(
         args.base_model_name,
         cache_dir=args.cache_dir,
-        torch_dtype=torch.float16,
+        torch_dtype=torch.float16,#less for kaggle limit
+        # every weight is a 16-bit number
         device_map="auto",
     )
     model.eval()
