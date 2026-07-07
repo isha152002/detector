@@ -8,7 +8,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from tqdm import tqdm
 
 
-# ---------- data loading (used by fast_detect_gpt.py) ----------
+# ---------- data loading  ----------
 
 def load_data(data_file):
     with open(data_file, "r") as f:
