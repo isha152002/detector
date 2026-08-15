@@ -1,5 +1,5 @@
 import torch
-import argparse
+import sys
 from model import load_tokenizer, load_model
 from detector import get_sampling_discrepancy_analytic
 
@@ -14,7 +14,7 @@ def predict(text: str) -> None:
         print("Error: please provide at least 20 words.")
         return
 
-    print("Loading model...")
+    print("\nLoading model...")
     tokenizer = load_tokenizer(MODEL_NAME, cache_dir=CACHE_DIR)
     model     = load_model(MODEL_NAME, device="cuda", cache_dir=CACHE_DIR)
     model.eval()
@@ -34,7 +34,7 @@ def predict(text: str) -> None:
 
     z = get_sampling_discrepancy_analytic(logits, logits, labels)
 
-    label      = "AI Generated"   if z > THRESHOLD else "Human Written"
+    label      = "AI Generated" if z > THRESHOLD else "Human Written"
     confidence = "High" if abs(z - THRESHOLD) > 1.0 else "Low"
 
     print(f"Result:     {label}")
@@ -44,7 +44,24 @@ def predict(text: str) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--text", type=str, required=True, help="Text to classify")
-    args = parser.parse_args()
-    predict(args.text)
+
+    # check if a file path was passed as argument
+    if len(sys.argv) > 1:
+        filepath = sys.argv[1]
+        with open(filepath, "r") as f:
+            text = f.read()
+
+    # otherwise ask user to type/paste
+    else:
+        print("Paste your text (press Enter then Ctrl+D when done):")
+        print("-" * 50)
+        lines = []
+        try:
+            while True:
+                line = input()
+                lines.append(line)
+        except EOFError:
+            pass
+        text = "\n".join(lines)
+
+    predict(text)
