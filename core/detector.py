@@ -12,7 +12,7 @@ from metrics import get_roc_metrics, get_precision_recall_metrics
 
 
 # ------------------------------------------------------------------ #
-#  Core scoring functions — exact copy from repo                       #
+#  Core scoring functions 
 # ------------------------------------------------------------------ #
 
 def get_samples(logits, labels):
@@ -83,7 +83,7 @@ def get_sampling_discrepancy_analytic(logits_ref, logits_score, labels):
 
 
 # ------------------------------------------------------------------ #
-#  Experiment loop — exact copy from repo, default model changed       #
+#  Experiment loop 
 # ------------------------------------------------------------------ #
 
 def experiment(args):

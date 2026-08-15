@@ -1,6 +1,4 @@
-# Copyright (c) Guangsheng Bao.
-# MIT License
-# Changes: hardcoded gpt-neo-2.7B support; added fp16 + device_map for T4x2
+
 
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch

@@ -1,6 +1,4 @@
-# Copyright (c) Guangsheng Bao.
-# MIT License
-# Exact copy of repo metrics.py — no changes needed.
+
 
 from sklearn.metrics import roc_curve, auc, precision_recall_curve
 import numpy as np
