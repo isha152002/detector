@@ -30,14 +30,15 @@ One forward pass. No external models. No perturbations.
 **Pipeline:**
 1. `data_builder.py` — loads XSum dataset, generates AI continuations using GPT-Neo-2.7B, saves 500 human/AI pairs to JSON
 2. `detector.py` — scores every text pair using analytic discrepancy, computes AUROC
-3. `predict.py` — takes any raw text input, returns AI/Human classification
-```
+3. `metrics.py` — computes AUROC and PR-AUC from predicted scores
+4. `predict.py` — takes any raw text input, returns AI/Human classification
+
 
 ## Results
 
 Evaluated on human vs AI-generated text across news, Wikipedia, and story writing domains.
 
-##Some resources i went through and found interesting
+## Some resources i went through and found interesting
 
 1) tokens & tokenizers: https://www.youtube.com/watch?v=nKSk_TiR8YA
 
